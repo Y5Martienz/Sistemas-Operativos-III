@@ -1,0 +1,55 @@
+Practica 2
+
+nmcli con show
+nmcli con mod ens160 ipv4.method auto
+nmcli con up ens160
+nmcli dev show ens160 | grep IP4
+
+nmcli con mod ens160 ipv4.addresses 192.168.1.150/24
+nmcli con mod ens160 ipv4.gateway 192.168.1.1
+nmcli con mod ens160 ipv4.method manual
+nmcli con up ens160
+nmcli dev show ens160 | grep IP4
+
+nmcli con show
+nmcli con mod ens160 ipv4.ds "8.8.8.8 8.8.4.4"
+nmcli con mod ens160 ipv4.ignore-auto-dns yes
+nmcli con up ens160
+nmcli dev show ens160 | grep DNS
+cat /etc/resolv.conf
+
+Practica 3
+
+sudo useradd Marcos
+passwd Marcos
+sudo usermod -aG wheel Marcos
+getent group wheel
+
+sudo groupadd guest
+sudo useradd -G guest Miguel
+getent group guest
+sudo userdel -r Miguel
+getent group guest
+sudo group guest
+sudo groupdel guest
+
+Practica 4
+
+su root
+mkdir materia
+ls
+cd materia
+vi estudiante.txt
+ls
+cat estudiante.txt
+chmod 700 estudiante.txt
+chmod 070 estudiante.txt
+cd ..
+mkdir materia2
+cp materia/estudiante.txt materia2/
+cd materia2
+ls
+cd ..
+ls
+rm -r materia
+ls
